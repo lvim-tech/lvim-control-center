@@ -38,21 +38,9 @@ local api = vim.api
 -- panel window but keeps the instance + its persisted state, so `show` rebuilds it (the panel is materialised
 -- fresh from config + the SQLite store on every open, so "state" is simply the instance staying alive); a
 -- self-dismiss (its own `q`/`<Esc>`) parks that layout's entry (stays cyclable); `<Leader>x` (`close`) drops
--- it from the stack. When the dock is unavailable (an older lvim-utils) the panel opens directly, un-managed.
+-- it from the stack.
 --
 -- This plugin is the REFERENCE per-(id, layout) consumer — the other dock consumers copy this shape.
-
----@type table|false|nil  cached lvim-utils.dock module (nil = unprobed, false = probed & absent)
-local dock_mod = nil
---- The dock-stack manager, or nil when unavailable — then the panel opens directly, un-managed.
----@return table?
-local function get_dock()
-    if dock_mod == nil then
-        local ok, m = pcall(require, "lvim-utils.dock")
-        dock_mod = ok and m or false
-    end
-    return dock_mod or nil
-end
 
 local M = {}
 
@@ -292,16 +280,16 @@ function Instance:on_panel_closed(layout)
     if teardown then
         return -- the dock manager (park/close) already fixed up its bookkeeping
     end
-    local d = get_dock()
-    if d and ps.dock_alive and ps.key then
+    local d = require("lvim-utils.dock")
+    if ps.dock_alive and ps.key then
         d.parked(ps.key) -- self-dismiss → keep on the stack, collapse the layout, don't reveal a neighbour
     end
 end
 
---- Open this instance's panel. With `config.dock.dock_stack = true` (the default) AND the dock present the
+--- Open this instance's panel. With `config.dock.dock_stack = true` (the default) the
 --- open is ROUTED THROUGH the dock stack (`dock.open` parks any other consumer visible in the layout →
 --- zero overlap, and the entry joins `<Leader>n/p/x/m` + `:LvimDock`); the consumer's `show` runs the
---- real `ui.open`. With `dock.dock_stack = false` — or without the dock (an older lvim-utils) — it opens
+--- real `ui.open`. With `dock.dock_stack = false` it opens
 --- STANDALONE (`ui.open`): geometry is STILL central (the panel sizes via `dock.slot(layout,
 --- config.dock.force[layout])` inside the surface, so `config.dock.force` still applies), it simply does NOT join
 --- the managed stack.
@@ -312,9 +300,9 @@ end
 function Instance:open(tab, row, layout)
     layout = layout or "float"
     local config = self.config
-    local d = get_dock()
+    local d = require("lvim-utils.dock")
     local ps = self:panel_state(layout)
-    if d and config.dock.dock_stack then
+    if config.dock.dock_stack then
         ps.dock_open = { tab = tab, row = row, layout = layout }
         local consumer = self:dock_consumer(layout)
         -- Refresh the ANCHORED geometry override per open: `do_show` feeds it to `dock.slot(layout,
@@ -500,10 +488,7 @@ function Instance:search()
         vim.notify("No settings to search.", vim.log.levels.INFO, { title = "Control Center" })
         return
     end
-    local ok, lui = pcall(require, "lvim-ui")
-    if not ok then
-        return
-    end
+    local lui = require("lvim-ui")
     lui.select({
         title = "Search settings",
         items = items,
@@ -568,10 +553,10 @@ function Instance:close()
     -- ui.tabs handle) so it can't sit open over a closed database. self._ui is the presenter FACTORY (no
     -- close); the per-open handle is `ps.panel`, set by the ui bridge on a successful open. Flag the
     -- teardown so on_panel_closed doesn't re-park.
-    local d = get_dock()
+    local d = require("lvim-utils.dock")
     for _, ps in pairs(self._panels) do
         ps.dock_alive = false
-        if d and ps.key then
+        if ps.key then
             pcall(d.dropped, ps.key)
         end
         if ps.panel and ps.is_open and ps.panel.close then

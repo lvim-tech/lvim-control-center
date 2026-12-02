@@ -192,10 +192,7 @@ function M.ensure_global(registry)
         table.sort(items, function(a, b)
             return a.command < b.command
         end)
-        local ok, lui = pcall(require, "lvim-ui")
-        if not ok then
-            return
-        end
+        local lui = require("lvim-ui")
         lui.select({
             title = "Instances",
             items = items,

@@ -4,10 +4,9 @@
 
 return {
     requires = {
+        "lvim-tech/lvim-ui",
         "lvim-tech/lvim-utils",
         "kkharji/sqlite.lua",
     },
-    optional = {
-        "lvim-tech/lvim-ui",
-    },
+    optional = {},
 }

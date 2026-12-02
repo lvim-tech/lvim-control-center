@@ -12,16 +12,12 @@ local M = {}
 
 --- Return the instance's cached lvim-ui instance, building it on first call.
 ---@param instance LvimControlCenterInstance
----@return table|nil  The lvim-ui instance, or nil when lvim-ui is unavailable
+---@return table  The lvim-ui instance
 local function get_ui(instance)
     if instance._ui then
         return instance._ui
     end
-    local ok, mod = pcall(require, "lvim-ui")
-    if not ok then
-        return nil
-    end
-    instance._ui = mod.new(instance.config.popup_global)
+    instance._ui = require("lvim-ui").new(instance.config.popup_global)
     return instance._ui
 end
 
@@ -124,9 +120,6 @@ function M.open(instance, tab_selector, id_or_row, layout)
     end
 
     local ui = get_ui(instance)
-    if not ui then
-        return
-    end
 
     -- Remember the calling buffer so action callbacks and set(ctx) can reference it.
     local origin_bufnr = vim.api.nvim_get_current_buf()
