@@ -18,12 +18,13 @@
 ## Requirements
 
 - Neovim >= 0.12
-- [lvim-tech/lvim-utils](https://github.com/lvim-tech/lvim-utils) - The UI panel + config-merge layer.
+- [lvim-tech/lvim-ui](https://github.com/lvim-tech/lvim-ui) - The UI panel.
+- [lvim-tech/lvim-utils](https://github.com/lvim-tech/lvim-utils) - The config-merge, palette and dock layer.
 - [kkharji/sqlite.lua](https://github.com/kkharji/sqlite.lua) - For settings persistence.
 
 ## Installation
 
-Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) + [sqlite.lua](https://github.com/kkharji/sqlite.lua).
+Requires Neovim >= 0.12, [lvim-ui](https://github.com/lvim-tech/lvim-ui), [lvim-utils](https://github.com/lvim-tech/lvim-utils) and [sqlite.lua](https://github.com/kkharji/sqlite.lua).
 
 ### lvim-installer (recommended)
 
@@ -40,6 +41,7 @@ lvim-installer installs plugins through Neovim's built-in `vim.pack`, so no exte
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },
+    { src = "https://github.com/lvim-tech/lvim-ui" },
     { src = "https://github.com/kkharji/sqlite.lua" },
     { src = "https://github.com/lvim-tech/lvim-control-center" },
 })
@@ -50,6 +52,8 @@ require("lvim-control-center").new({
     groups = {}, -- you define these (see below)
 })
 ```
+
+lvim-pack installs the required plugins by itself (from `lua/lvim-control-center/pack.lua`); with any other manager list them as above.
 
 ## Usage
 

@@ -22,7 +22,8 @@ SETTINGS (toggles, selects, number/string inputs, actions); the panel reads each
 lets the user change it, persists it to SQLite, and applies it live. The panel is rendered
 by lvim-utils, so it shares the lvim-tech UI look and key bindings.
 
-Requires: |lvim-utils| (UI + persistence helpers) and sqlite.lua.
+Requires: lvim-ui (the panel), |lvim-utils| (merge, palette, dock) and
+sqlite.lua.
 
 ==============================================================================
 2. SETUP                                      *lvim-control-center-setup*
@@ -182,8 +183,7 @@ consumer per layout, so opening the panel PARKS any other consumer (a picker, a 
 panel) visible in the same layout — the panel can never visually overlap one. Set
 `dock.dock_stack = false` to opt out: the panel opens STANDALONE — geometry is still central
 (`dock.slot(layout, dock.force[layout])`, so `dock.force` still applies), it simply does not join
-the managed stack (no cycling, no one-visible-per-layout). Without `lvim-utils.dock` the panel
-likewise opens directly, un-managed.
+the managed stack (no cycling, no one-visible-per-layout).
 
                                                  *lvim-control-center-force*
 GEOMETRY OVERRIDE (`dock.force`)

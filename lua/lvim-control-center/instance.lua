@@ -314,7 +314,7 @@ function Instance:open(tab, row, layout)
         -- key and RE-SHOWS the one entry — never a duplicate in the stack.
         ps.key = d.open(consumer)
     else
-        -- Standalone: dock_stack disabled (geometry-only) OR the dock manager is unavailable. `ui.open`
+        -- Standalone: dock_stack disabled (geometry-only). `ui.open`
         -- still sizes from the central authority + `config.dock.force[layout]`, it is just not in the stack.
         ui.open(self, tab, row, layout)
     end

@@ -3,7 +3,7 @@
 -- control-center instance opens its OWN handle (its own file), so two instances never share
 -- a table and setting-name collisions across instances are impossible. Every CRUD call is
 -- pcall-guarded and returns false on error (or when the handle failed to open), so callers
--- never see raw sqlite errors and the plugin degrades gracefully if sqlite.lua is missing.
+-- never see raw sqlite errors.
 --
 ---@module "lvim-control-center.persistence.db"
 

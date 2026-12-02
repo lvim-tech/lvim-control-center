@@ -39,15 +39,11 @@ function M.check()
         health.error("lvim-utils / lvim-ui not found — the panel cannot render and new() cannot merge config")
     end
 
-    -- lvim-utils.dock — OPTIONAL: present → the panel routes through the shared dock stack (one visible
-    -- consumer per layout so it never overlaps a docked picker/terminal; <Leader> n/p/x/m + :LvimDock).
-    -- Absent → the panel opens directly (un-managed) — still fully functional.
-    local ok_dock, dock = pcall(require, "lvim-utils.dock")
-    if ok_dock and type(dock) == "table" and dock.open then
-        health.ok("lvim-utils.dock found (panel routes through the shared dock stack)")
-    else
-        health.info("lvim-utils.dock not found — the panel opens un-managed (no dock stacking)")
+    if not (ok_utils and ok_ui) then
+        return
     end
+    -- The shared dock stack (part of lvim-utils), read for each instance's live entry.
+    local dock = require("lvim-utils.dock")
 
     -- Per-instance summary. No instance yet is fine (nothing has called new()).
     local n = 0
@@ -88,7 +84,7 @@ function M.check()
             end
         end
         -- This instance's live dock entry (if any): its layout + whether it is currently visible or parked.
-        if ok_dock and type(dock) == "table" and dock.entries then
+        if dock.entries then
             local id = "lvim-control-center:" .. command
             local found = false
             for _, e in ipairs(dock.entries() or {}) do
