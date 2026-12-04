@@ -133,7 +133,7 @@ the example name; each instance registers its own.
 
                                                       *:LvimControlCenter*
 :LvimControlCenter                  Open the panel (centred float by default).
-:LvimControlCenter float|area|bottom   Open in a layout: `float` (centred, default), `area`
+:LvimControlCenter `float|area|bottom`   Open in a layout: `float` (centred, default), `area`
                                     (msgarea/cmdline dock) or `bottom` (bottom float). The
                                     layout token is order-independent with the tab/setting
                                     args, e.g. `:LvimControlCenter bottom appearance`.
@@ -142,7 +142,7 @@ the example name; each instance registers its own.
 :LvimControlCenter {setting}        A bare setting name jumps straight to it (its group is
                                     resolved for you).
 :LvimControlCenter search           Fuzzy-search every setting across all tabs (via
-                                    |vim.ui.select|); the choice opens the panel focused there.
+                                    |vim.ui.select()|); the choice opens the panel focused there.
 :LvimControlCenter export [path]    Export persisted settings to a JSON file (default:
                                     stdpath("data")/lvim-control-center-<command>-export.json).
 :LvimControlCenter import [path]    Import settings from a JSON file and re-apply them.
