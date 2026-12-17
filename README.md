@@ -17,14 +17,14 @@
 
 ## Requirements
 
-- Neovim >= 0.12
+- Neovim >= 0.13
 - [lvim-tech/lvim-ui](https://github.com/lvim-tech/lvim-ui) - The UI panel.
 - [lvim-tech/lvim-utils](https://github.com/lvim-tech/lvim-utils) - The config-merge, palette and dock layer.
 - [kkharji/sqlite.lua](https://github.com/kkharji/sqlite.lua) - For settings persistence.
 
 ## Installation
 
-Requires Neovim >= 0.12, [lvim-ui](https://github.com/lvim-tech/lvim-ui), [lvim-utils](https://github.com/lvim-tech/lvim-utils) and [sqlite.lua](https://github.com/kkharji/sqlite.lua).
+Requires Neovim >= 0.13, [lvim-ui](https://github.com/lvim-tech/lvim-ui), [lvim-utils](https://github.com/lvim-tech/lvim-utils) and [sqlite.lua](https://github.com/kkharji/sqlite.lua).
 
 ### lvim-installer (recommended)
 
